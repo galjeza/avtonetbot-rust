@@ -73,7 +73,8 @@ inherited from the previous app version and must not change; use
 scrape the edit form → `detectAdType` from the page heading → download photos
 (all of them or the renewal stops, with the live ad still untouched) → rewrite
 the *old* ad's identifying fields (price, registration year, mileage, VIN,
-description) and verify the save landed → **delete the original** → recreate it
+description) and verify the save landed → delete every photo from the old ad
+(`remove-old-ad-photos.ts`) → **delete the original** → recreate it
 from the originally scraped values → re-upload photos.
 
 That rewrite is what stops avto.net matching the new ad against the archived

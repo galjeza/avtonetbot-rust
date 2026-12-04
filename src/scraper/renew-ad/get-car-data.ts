@@ -543,7 +543,15 @@ export const getCarData = async (
   );
   let adImages = allImgSrcs.filter((src) => src.includes('images.avto.net'));
 
-  if (adImages.length === 0) {
+  const adImagesDirectory = resolveAdImagesDirectory(carData, userDataPath, adType);
+  carData.imagePath = adImagesDirectory;
+
+  if (adImages.length === 0 && fs.existsSync(adImagesDirectory)) {
+    // A renewal that stopped after stripping the old ad's photos leaves it
+    // online without any. The set saved on disk is still complete, so a retry
+    // can go on with that instead of refusing.
+    console.log('[getCarData] No photos online, using the saved set', { path: adImagesDirectory });
+  } else if (adImages.length === 0) {
     // Bail out before anything destructive: without photos we would publish an
     // empty ad and have already deleted the original.
     const diag = await page.evaluate(() => ({
@@ -560,9 +568,6 @@ export const getCarData = async (
   if (hdImages) {
     adImages = adImages.map((img) => img.replace('.jpg', '_HD.jpg'));
   }
-
-  const adImagesDirectory = resolveAdImagesDirectory(carData, userDataPath, adType);
-  carData.imagePath = adImagesDirectory;
 
   if (!fs.existsSync(adImagesDirectory)) {
     await downloadAdPhotos(adId, adImages, adImagesDirectory, hdImages);

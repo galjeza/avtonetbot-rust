@@ -6,6 +6,7 @@ import { createNewAd } from './renew-ad/create-new-ad';
 import { deleteOldAd } from './renew-ad/delete-old-ad';
 import { getCarData } from './renew-ad/get-car-data';
 import { loginToAvtonet } from './renew-ad/login-to-avtonet';
+import { removeOldAdPhotos } from './renew-ad/remove-old-ad-photos';
 import { uploadImages } from './renew-ad/upload-images';
 
 export interface RenewAdParams {
@@ -79,8 +80,11 @@ export const renewAd = async ({
     step('vrsta oglasa prepoznana', adType);
 
     if (testMode) {
-      console.log('[RenewAd] Test mode: skipping deleteOldAd');
+      console.log('[RenewAd] Test mode: skipping removeOldAdPhotos and deleteOldAd');
     } else {
+      step('odstranjevanje slik starega oglasa', adType);
+      await removeOldAdPhotos(page, ad.adId);
+
       step('brisanje starega oglasa', adType);
       await deleteOldAd(page, ad.adId);
     }

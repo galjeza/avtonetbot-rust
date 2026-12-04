@@ -61,7 +61,7 @@ const createUploadSettler = (page: Page): (() => Promise<void>) => {
 };
 
 /** Same test getCarData uses to list an ad's photos before renewing it. */
-const countPhotosOnPage = (page: Page): Promise<number> =>
+export const countPhotosOnPage = (page: Page): Promise<number> =>
   page.$$eval(
     'img',
     (imgs) =>
